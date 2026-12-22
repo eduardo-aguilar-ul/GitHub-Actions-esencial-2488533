@@ -20,8 +20,6 @@ jobs:
               dotnet-version: 6.0.x
           - name: Restore dependencies
             run: dotnet restore
-          - name: Build project
-            run: dotnet build
           - name: Build solution
             run: dotnet build src/wpm-api/WisdomPetMedicine.sln --no-restore
           - name: Run tests
