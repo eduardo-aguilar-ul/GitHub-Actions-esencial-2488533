@@ -27,7 +27,7 @@ jobs:
           - name: Publish
             run: dotnet publish src/wpm-api/WisdomPetMedicine.sln --configuration Release --output ./publish
           - name: Upload publish folder
-            uses: actions/upload-artifact@v3
+            uses: actions/upload-artifact@v4
             with:
               name: publish
               path: ./publish
@@ -38,7 +38,7 @@ jobs:
         needs: [build]
         steps:
           - name: Download publish folder
-            uses: actions/download-artifact@v3
+            uses: actions/download-artifact@v4
             with:
               name: publish
               path: ./publish
