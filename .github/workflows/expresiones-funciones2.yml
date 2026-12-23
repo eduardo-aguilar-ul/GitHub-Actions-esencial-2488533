@@ -1,0 +1,28 @@
+name: Exporesiones y funciones
+
+on:
+  workflow_dispatch:
+
+jobs:
+    build:
+        env:
+          SOLUTION_PATH: src/wpm-api/WisdomPetMedicine.sln
+        strategy:
+          matrix:
+            configuration: [Debug, Release]
+            dotnet-version: [6.0.x, 7.0.x]
+        runs-on: ubuntu-latest
+        steps:
+          - name: Checkout code
+            uses: actions/checkout@v3
+          - name: Set up .NET
+            uses: actions/setup-dotnet@v2
+            with:
+              dotnet-version: ${{ matrix.dotnet-version }}
+          - name: Restore dependencies
+            run: dotnet restore ${{ env.SOLUTION_PATH }}
+          - name: Build solution
+            run: dotnet build ${{ env.SOLUTION_PATH }} --no-restore --configuration ${{ matrix.configuration }}
+          - name: Test solution
+            run: dotnet test ${{ env.SOLUTION_PATH }}
+            if: ${{ contains(matrix.dotnet-version, '6.0.x') }}
